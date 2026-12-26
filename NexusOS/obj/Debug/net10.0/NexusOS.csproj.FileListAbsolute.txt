@@ -1,0 +1,14 @@
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/NexusOS.GeneratedMSBuildEditorConfig.editorconfig
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/NexusOS.AssemblyInfoInputs.cache
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/NexusOS.AssemblyInfo.cs
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/NexusOS.csproj.CoreCompileInputs.cache
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/bin/Debug/net10.0/NexusOS
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/bin/Debug/net10.0/NexusOS.deps.json
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/bin/Debug/net10.0/NexusOS.runtimeconfig.json
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/bin/Debug/net10.0/NexusOS.dll
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/bin/Debug/net10.0/NexusOS.pdb
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/NexusOS.dll
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/refint/NexusOS.dll
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/NexusOS.pdb
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/NexusOS.genruntimeconfig.cache
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/ref/NexusOS.dll
