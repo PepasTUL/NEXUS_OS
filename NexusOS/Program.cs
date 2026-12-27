@@ -8,6 +8,7 @@ class Program
         Console.Write("rookie@nexus:~$ ");
         Console.ResetColor();
     }
+    
     static void Main()
     {
         Console.WriteLine("======================");
@@ -22,21 +23,31 @@ class Program
         {
             Username();
             string input = Console.ReadLine();
+            string[] parts = input.Split(' ');
+            string lowerCommand = parts[0].ToLower();
 
-            if (input == "exit")
+            switch (lowerCommand)
             {
-                running = false;
+                case "help":
+                    Console.WriteLine("Dostupné příkazy:");
+                    Console.WriteLine("help - Zobrazí seznam dostupných příkazů.");
+                    Console.WriteLine("exit - Ukončí program.");
+                    Console.WriteLine("pwd - Zobrazí aktuální pracovní adresář.");
+                    break;
+
+                case "exit":
+                    running = false;
+                    break;
+
+                case "pwd":
+                    Console.WriteLine("/home/rookie");
+                    break;
+
+                default:
+                    Console.WriteLine($"Neznámý příkaz: {input}");
+                    break;
             }
-            else if (input == "help")
-            {
-                Console.WriteLine("Dostupné příkazy:");
-                Console.WriteLine("help - Zobrazí seznam dostupných příkazů.");
-                Console.WriteLine("exit - Ukončí program.");
-            }
-            else
-            {
-                Console.WriteLine($"Neznámý příkaz: {input}");
-            }
+           
         }
     }
     
