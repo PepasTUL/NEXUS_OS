@@ -12,3 +12,4 @@
 /home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/NexusOS.pdb
 /home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/NexusOS.genruntimeconfig.cache
 /home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/ref/NexusOS.dll
+/home/sunsetpit/Dokumenty/aaa/NEXUS_OS/NexusOS/obj/Debug/net10.0/NexusOS.sourcelink.json
