@@ -1,7 +1,17 @@
 ﻿using System;
+using System.Collections.Generic;
 
 class Program
 {
+    static List<string> folders = new List<string>()
+    {
+        "/home",
+        "/home/rookie",
+        "/home/rookie/Downloads",
+        "/home/rookie/Documents",
+        "/home/rookie/Desktop"
+    };
+
     static void Username()
     {
         Console.ForegroundColor = ConsoleColor.Cyan;
@@ -9,6 +19,7 @@ class Program
         Console.ResetColor();
     }
     
+
     static void Main()
     {
         Console.WriteLine("======================");
@@ -41,6 +52,32 @@ class Program
 
                 case "pwd":
                     Console.WriteLine("/home/rookie");
+                    break;
+                
+                case "cd":
+                    if (parts.Length < 2)
+                    {
+                        Console.WriteLine("Chyba: Zadejte cestu k adresáři.");
+                    }
+                    else
+                    {
+                        string path = parts[1];
+                        if (folders.Contains(path))
+                        {
+                            Console.WriteLine($"Přepnuto do adresáře: {path}");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"Chyba: Adresář '{path}' neexistuje.");
+                        }
+                    }
+                    break;
+                    
+                case "ls":
+                    Console.WriteLine("Obsah aktuálního adresáře:");
+                    Console.WriteLine("Downloads");
+                    Console.WriteLine("Documents");
+                    Console.WriteLine("Desktop");
                     break;
 
                 default:
