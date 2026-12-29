@@ -117,7 +117,27 @@ class Program
             "My first notes."
         )
     };
-    
+
+    static void ReadFile(string[] parts)
+    {
+        if (parts.Length < 2)
+        {
+            Console.WriteLine("Please enter a file name.");
+            return;
+        }
+
+        foreach (VirtualFile file in files)
+        {
+            if (file.Name == parts[1] && file.Path == currentDirectory)
+            {
+                Console.WriteLine(file.Content);
+                return;
+            }
+        }
+
+        Console.WriteLine("File not found.");
+    }
+        
 
     static void Main()
     {
@@ -132,6 +152,7 @@ class Program
         while (running)
         {
             Username();
+            
             string input = Console.ReadLine();
             string[] parts = input.Split(' ');
             string lowerCommand = parts[0].ToLower();
@@ -159,6 +180,10 @@ class Program
 
                 case "ls":
                     Directories();
+                    break;
+
+                case "cat":
+                    ReadFile(parts);
                     break;
 
                 default:
