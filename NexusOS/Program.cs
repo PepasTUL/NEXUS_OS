@@ -36,7 +36,16 @@ class Program
                     Console.WriteLine(name);
                 }
             }
-     }  
+        }
+        Console.WriteLine("Soubory:");
+
+        foreach (VirtualFile file in files)
+        {
+            if (file.Path == currentDirectory)
+            {
+                Console.WriteLine(file.Name);
+            }
+        }  
     }
 
     static void ChangeDirectory(string[] parts)
@@ -67,6 +76,47 @@ class Program
             Console.WriteLine("Directory not found.");
         }
     }
+
+    class VirtualFile
+    {
+        public string Name;
+        public string Path;
+        public string Content;
+
+        public VirtualFile(string name, string path, string content)
+        {
+            Name = name;
+            Path = path;
+            Content = content;
+        }
+    }
+
+    static List<VirtualFile> files = new List<VirtualFile>()
+    {
+        new VirtualFile(
+            "readme.txt",
+            "/home/rookie",
+            "Welcome to NEXUS OS."
+        ),
+
+        new VirtualFile(
+            "message.txt",
+            "/home/rookie/Downloads",
+            "Find old_data.txt and move it to Documents."
+        ),
+
+        new VirtualFile(
+            "old_data.txt",
+            "/home/rookie/Downloads",
+            "PROJECT DATA: NEXUS-01"
+        ),
+
+        new VirtualFile(
+            "notes.txt",
+            "/home/rookie/Documents",
+            "My first notes."
+        )
+    };
     
 
     static void Main()
