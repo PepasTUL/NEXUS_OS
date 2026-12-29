@@ -18,6 +18,55 @@ class Program
         Console.Write("rookie@nexus:~$ ");
         Console.ResetColor();
     }
+
+    static string currentDirectory = "/home/rookie";
+
+    static void Directories()
+    {
+        Console.WriteLine("Adresáře:");
+
+        foreach (string folder in folders)
+        {
+            if (folder.StartsWith(currentDirectory + "/"))
+            {
+                string name = folder.Substring(currentDirectory.Length + 1);
+
+                if (!name.Contains("/"))
+                {
+                    Console.WriteLine(name);
+                }
+            }
+     }  
+    }
+
+    static void ChangeDirectory(string[] parts)
+    {
+        if (parts.Length < 2)
+        {
+            Console.WriteLine("Please enter a directory.");
+            return;
+        }
+
+        string newPath;
+
+        if (parts[1] == "..")
+        {
+            newPath = "/home/rookie";
+        }
+        else
+        {
+            newPath = currentDirectory + "/" + parts[1];
+        }
+
+        if (folders.Contains(newPath))
+        {
+            currentDirectory = newPath;
+        }
+        else
+        {
+            Console.WriteLine("Directory not found.");
+        }
+    }
     
 
     static void Main()
@@ -51,33 +100,15 @@ class Program
                     break;
 
                 case "pwd":
-                    Console.WriteLine("/home/rookie");
+                    Console.WriteLine($"Aktuální pracovní adresář: {currentDirectory}");
                     break;
                 
                 case "cd":
-                    if (parts.Length < 2)
-                    {
-                        Console.WriteLine("Chyba: Zadejte cestu k adresáři.");
-                    }
-                    else
-                    {
-                        string path = parts[1];
-                        if (folders.Contains(path))
-                        {
-                            Console.WriteLine($"Přepnuto do adresáře: {path}");
-                        }
-                        else
-                        {
-                            Console.WriteLine($"Chyba: Adresář '{path}' neexistuje.");
-                        }
-                    }
+                    ChangeDirectory(parts);
                     break;
-                    
+
                 case "ls":
-                    Console.WriteLine("Obsah aktuálního adresáře:");
-                    Console.WriteLine("Downloads");
-                    Console.WriteLine("Documents");
-                    Console.WriteLine("Desktop");
+                    Directories();
                     break;
 
                 default:

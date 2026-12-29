@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NexusOS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3ae75a513ba69913f3806d43442fa39066cb3754")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+84e0c0bdb06b1191ad30e0199d4daf9caddd217a")]
 [assembly: System.Reflection.AssemblyProductAttribute("NexusOS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NexusOS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
