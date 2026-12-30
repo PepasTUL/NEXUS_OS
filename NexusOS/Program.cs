@@ -137,7 +137,74 @@ class Program
 
         Console.WriteLine("File not found.");
     }
-        
+
+    static void CreateDirectory(string[] parts)
+    {
+        if (parts.Length < 2)
+        {
+            Console.WriteLine("Please enter a directory name.");
+            return;
+        }
+
+        string newPath = currentDirectory + "/" + parts[1];
+
+        if (folders.Contains(newPath))
+        {
+            Console.WriteLine("Directory already exists.");
+            return;
+        }
+
+        folders.Add(newPath);
+
+        Console.WriteLine("Directory created.");
+    }
+
+    static void MoveFile(string[] parts)
+    {
+        if (parts.Length < 3)
+        {
+            Console.WriteLine("Pro použití příkazu move zadejte název souboru a cílový adresář.");
+            return;
+        }
+
+        foreach (VirtualFile file in files)
+        {
+            if (file.Name == parts[1] && file.Path == currentDirectory)
+            {
+                string destination = parts[2];
+
+                if (folders.Contains(destination))
+                {
+                    file.Path = destination;
+                    Console.WriteLine("Soubor přesunut.");
+                    return;
+                }
+            }
+        }
+        Console.WriteLine("Soubor nebo adresář nebyli nalezeny.");
+    }
+
+    static void DeleteFile(string[] parts)
+    {
+        if (parts.Length < 2)
+        {
+            Console.WriteLine("Please enter a file name.");
+            return;
+        }
+
+        foreach (VirtualFile file in files)
+        {
+            if (file.Name == parts[1] && file.Path == currentDirectory)
+            {
+                files.Remove(file);
+                Console.WriteLine("File deleted.");
+                return;
+            }
+        }
+
+        Console.WriteLine("File not found.");
+    }
+            
 
     static void Main()
     {
@@ -152,7 +219,7 @@ class Program
         while (running)
         {
             Username();
-            
+
             string input = Console.ReadLine();
             string[] parts = input.Split(' ');
             string lowerCommand = parts[0].ToLower();
@@ -184,6 +251,17 @@ class Program
 
                 case "cat":
                     ReadFile(parts);
+                    break;
+
+                case "mkdir":
+                    CreateDirectory(parts);
+                    break;
+                
+                case "mv":
+                    MoveFile(parts);
+                    break;
+                case "rm":
+                    DeleteFile(parts);
                     break;
 
                 default:
