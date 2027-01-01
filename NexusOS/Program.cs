@@ -205,6 +205,7 @@ class Program
         Console.WriteLine("File not found.");
     }
 
+
     static string playerName = "Rookie";
     static int playerLevel = 1;
     static int playerXP = 0;
