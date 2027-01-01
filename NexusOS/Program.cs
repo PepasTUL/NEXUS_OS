@@ -205,6 +205,14 @@ class Program
         Console.WriteLine("File not found.");
     }
 
+    static void AddXP(int amount)
+    {
+        playerXP = playerXP + amount;
+
+        Console.WriteLine("Získal jsi " + amount + " XP.");
+        Console.WriteLine("Celkem XP: " + playerXP);
+    }
+
 
     static string playerName = "Rookie";
     static int playerLevel = 1;
@@ -268,10 +276,15 @@ class Program
                 case "rm":
                     DeleteFile(parts);
                     break;
+
                 case "profile":
                     Console.WriteLine($"Jméno hráče: {playerName}");
                     Console.WriteLine($"Úroveň hráče: {playerLevel}");
                     Console.WriteLine($"XP hráče: {playerXP}");
+                    break;
+
+                case "testxp":
+                    AddXP(10);
                     break;
 
                 default:
