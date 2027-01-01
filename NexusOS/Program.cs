@@ -204,6 +204,10 @@ class Program
 
         Console.WriteLine("File not found.");
     }
+
+    static string playerName = "Rookie";
+    static int playerLevel = 1;
+    static int playerXP = 0;
             
 
     static void Main()
@@ -262,6 +266,11 @@ class Program
                     break;
                 case "rm":
                     DeleteFile(parts);
+                    break;
+                case "profile":
+                    Console.WriteLine($"Jméno hráče: {playerName}");
+                    Console.WriteLine($"Úroveň hráče: {playerLevel}");
+                    Console.WriteLine($"XP hráče: {playerXP}");
                     break;
 
                 default:
