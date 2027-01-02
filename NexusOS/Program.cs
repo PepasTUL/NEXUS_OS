@@ -157,6 +157,7 @@ class Program
         folders.Add(newPath);
 
         Console.WriteLine("Directory created.");
+        CheckMission();
     }
 
     static void MoveFile(string[] parts)
@@ -230,7 +231,15 @@ class Program
 
     static string currentMission = "Najdi soubor 'old_data.txt' a přesuň ho do /home/rookie/Documents.";
     static bool missionCompleted = false;
+    static int currentMissionIndex = 0;
 
+    
+    static string[] missions =
+    {
+        "Najdi soubor 'old_data.txt' a přesuň ho do /home/rookie/Documents.",
+        "Vytvoř složku Backup v /home/rookie/Documents.",
+        "Přesuň notes.txt do vytvořené složky Backup."
+    };
 
 
     static void Mission()
@@ -247,21 +256,65 @@ class Program
         }
     }
     
-    static void CheckMission()
-    {
-        foreach (VirtualFile file in files)
-        {
-            if (file.Name == "old_data.txt" && file.Path == "/home/rookie/Documents")
-            {
-                missionCompleted = true;
 
-                Console.WriteLine("Mise Dokončena!");
+    static void CheckMission()
+        {
+            bool completed = false;
+
+            // Mise 1
+            if (currentMissionIndex == 0)
+            {
+                foreach (VirtualFile file in files)
+                {
+                    if (file.Name == "old_data.txt" && file.Path == "/home/rookie/Documents")
+                    {
+                        completed = true;
+                        break;
+                    }
+                }
+            }
+
+            // Mise 2
+            else if (currentMissionIndex == 1)
+            {
+                if (folders.Contains("/home/rookie/Documents/Backup"))
+                {
+                    completed = true;
+                }
+            }
+
+            // Mise 3
+            else if (currentMissionIndex == 2)
+            {
+                foreach (VirtualFile file in files)
+                {
+                    if (file.Name == "notes.txt" && file.Path == "/home/rookie/Documents/Backup")
+                    {
+                        completed = true;
+                        break;
+                    }
+                }
+            }
+
+            // Mise kompltní
+            if (completed)
+            {
+                Console.WriteLine();
+                Console.ForegroundColor = ConsoleColor.Green;
+
+                Console.WriteLine("Mise dokončena!");
+
+                Console.ResetColor();
+
+                currentMissionIndex++;
+
                 AddXP(100);
 
-                return;
+                Console.WriteLine("Na další misi se můžeš podívat příkazem 'mission'.");
+                Console.WriteLine();
             }
         }
-    }
+
             
 
     static void Main()
@@ -289,6 +342,11 @@ class Program
                     Console.WriteLine("help - Zobrazí seznam dostupných příkazů.");
                     Console.WriteLine("exit - Ukončí program.");
                     Console.WriteLine("pwd - Zobrazí aktuální pracovní adresář.");
+                    Console.WriteLine("cd <adresář> - Změní aktuální pracovní adresář.");
+                    Console.WriteLine("ls - Zobrazí seznam souborů a adresářů v aktuálním pracovním adresáři.");
+                    Console.WriteLine("cat <soubor> - Zobrazí obsah souboru.");
+                    Console.WriteLine("mkdir <adresář> - Vytvoří nový adresář.");
+                    Console.WriteLine("mv <soubor> <cílový_adresář> - Přesune soubor do cílového adresáře.");  
                     break;
 
                 case "exit":
