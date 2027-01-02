@@ -309,7 +309,7 @@ class Program
             {
                 return;
             }
-            
+
             bool completed = false;
 
             // První mise je splněna, pokud je old_data.txt v adresáři Documents.
@@ -398,9 +398,26 @@ class Program
 
             // Načte celý příkaz zadaný uživatelem.
             string input = Console.ReadLine();
+
+            // Ověří, zda se podařilo načíst vstup.
+            if (input == null)
+            {
+                break;
+            }
+
+            // Odstraní mezery na začátku a konci vstupu.
+            input = input.Trim();
+
+            // Pokud uživatel nic nezadal, vrátí se na začátek cyklu.
+            if (input == "")
+            {
+                continue;
+            }
+
             // Rozdělí příkaz podle mezer. První část je název příkazu,
             // další části představují jeho případné argumenty.
             string[] parts = input.Split(' ');
+
             // Převede název příkazu na malá písmena, aby nezáleželo na velikosti písmen.
             string lowerCommand = parts[0].ToLower();
 
@@ -421,6 +438,7 @@ class Program
                     Console.WriteLine("rm <soubor> - Odstraní soubor.");
                     Console.WriteLine("profile - Zobrazí informace o hráčově profilu.");
                     Console.WriteLine("mission - Zobrazí aktuální misi.");
+                    Console.WriteLine("testxp <počet XP> - Přidá hráči zadaný počet zkušenostních bodů (1-100).");
                     break;
 
                 // Ukončí hlavní cyklus a tím i běh programu.
@@ -473,8 +491,35 @@ class Program
 
                 // Testovací příkaz, který přidá 10 XP.
                 case "testxp":
-                    AddXP(10);
+                // Ověří, zda uživatel zadal také číselnou hodnotu.
+                if (parts.Length < 2)
+                {
+                    Console.WriteLine("Použití: testxp <počet XP>");
                     break;
+                }
+
+                int amount;
+
+                // Pokusí se převést zadaný text na celé číslo.
+                if (int.TryParse(parts[1], out amount))
+                {
+                    // Povolený rozsah je 1 až 100 XP.
+                    if (amount >= 1 && amount <= 100)
+                    {
+                        AddXP(amount);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Počet XP musí být v rozsahu 1 až 100.");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Zadej platné celé číslo.");
+                }
+
+                break;
+
 
                 // Zobrazí aktuální misi.
                 case "mission":
