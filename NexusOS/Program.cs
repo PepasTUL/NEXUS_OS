@@ -1,6 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
+// Hlavní třída programu. Obsahuje data virtuálního systému i metody,
+// které zajišťují komunikaci s uživatelem a plnění herních úkolů.
+// NEXUS OS – jednoduchá simulace terminálu vytvořená jako konzolová aplikace v C#.
+// Příkazy pracují s virtuálními složkami a soubory uloženými v seznamech programu.
+
 class Program
 {
     static List<string> folders = new List<string>()
@@ -12,6 +17,7 @@ class Program
         "/home/rookie/Desktop"
     };
 
+    // Vypíše barevnou výzvu terminálu, za kterou uživatel zadává příkazy.
     static void Username()
     {
         Console.ForegroundColor = ConsoleColor.Cyan;
@@ -21,6 +27,7 @@ class Program
 
     static string currentDirectory = "/home/rookie";
 
+    // Vypíše podsložky a soubory nacházející se v aktuálním adresáři.
     static void Directories()
     {
         Console.WriteLine("Adresáře:");
@@ -48,11 +55,13 @@ class Program
         }  
     }
 
+    // Zpracuje příkaz cd a pokusí se změnit aktuální pracovní adresář.
+    // Pole parts obsahuje jednotlivé části příkazu zadaného uživatelem.
     static void ChangeDirectory(string[] parts)
     {
         if (parts.Length < 2)
         {
-            Console.WriteLine("Please enter a directory.");
+            Console.WriteLine("Prosím vložte jméno adresáře.");
             return;
         }
 
@@ -73,16 +82,21 @@ class Program
         }
         else
         {
-            Console.WriteLine("Directory not found.");
+            Console.WriteLine("Adresář nebyl nalezen.");
         }
     }
 
+    // Reprezentuje jeden virtuální soubor v prostředí NEXUS OS.
     class VirtualFile
     {
+        // Název souboru, například readme.txt.
         public string Name;
+        // Cesta ke složce, ve které je soubor uložen.
         public string Path;
+        // Textový obsah souboru.
         public string Content;
 
+        // Konstruktor nastaví název, umístění a obsah nového virtuálního souboru.
         public VirtualFile(string name, string path, string content)
         {
             Name = name;
@@ -96,13 +110,13 @@ class Program
         new VirtualFile(
             "readme.txt",
             "/home/rookie",
-            "Welcome to NEXUS OS."
+            "Vítej v NEXUS OS."
         ),
 
         new VirtualFile(
             "message.txt",
             "/home/rookie/Downloads",
-            "Find old_data.txt and move it to Documents."
+            "Najdi old_data.txt a přesuň je do Documents."
         ),
 
         new VirtualFile(
@@ -114,15 +128,16 @@ class Program
         new VirtualFile(
             "notes.txt",
             "/home/rookie/Documents",
-            "My first notes."
+            "Ahoj světe!"
         )
     };
 
+    // Vyhledá soubor podle názvu v aktuálním adresáři a vypíše jeho obsah.
     static void ReadFile(string[] parts)
     {
         if (parts.Length < 2)
         {
-            Console.WriteLine("Please enter a file name.");
+            Console.WriteLine("Prosím vlož název souboru.");
             return;
         }
 
@@ -135,14 +150,15 @@ class Program
             }
         }
 
-        Console.WriteLine("File not found.");
+        Console.WriteLine("Soubor nenalezen.");
     }
 
+    // Vytvoří novou virtuální složku v aktuálním adresáři.
     static void CreateDirectory(string[] parts)
     {
         if (parts.Length < 2)
         {
-            Console.WriteLine("Please enter a directory name.");
+            Console.WriteLine("Prosím vložte název adresáře.");
             return;
         }
 
@@ -150,16 +166,17 @@ class Program
 
         if (folders.Contains(newPath))
         {
-            Console.WriteLine("Directory already exists.");
+            Console.WriteLine("Adresář již existuje.");
             return;
         }
 
         folders.Add(newPath);
 
-        Console.WriteLine("Directory created.");
+        Console.WriteLine("Adresář vytvořen!");
         CheckMission();
     }
 
+    // Přesune virtuální soubor do zadaného cílového adresáře.
     static void MoveFile(string[] parts)
     {
         if (parts.Length < 3)
@@ -186,11 +203,12 @@ class Program
         Console.WriteLine("Soubor nebo adresář nebyli nalezeny.");
     }
 
+    // Odstraní virtuální soubor z interního seznamu souborů.
     static void DeleteFile(string[] parts)
     {
         if (parts.Length < 2)
         {
-            Console.WriteLine("Please enter a file name.");
+            Console.WriteLine("Prosím vložte název souboru.");
             return;
         }
 
@@ -199,14 +217,15 @@ class Program
             if (file.Name == parts[1] && file.Path == currentDirectory)
             {
                 files.Remove(file);
-                Console.WriteLine("File deleted.");
+                Console.WriteLine("Soubor odstraněn.");
                 return;
             }
         }
 
-        Console.WriteLine("File not found.");
+        Console.WriteLine("Soubor nenalezen.");
     }
 
+    // Přičte hráči zkušenostní body a při dosažení hranice zvýší jeho úroveň.
     static void AddXP(int amount)
     {
         playerXP = playerXP + amount;
@@ -247,6 +266,7 @@ class Program
     static int currentMissionIndex = 0;
 
     
+    // Pole obsahuje texty jednotlivých misí v pořadí, v jakém mají následovat.
     static string[] missions =
     {
         "Najdi soubor 'old_data.txt' a přesuň ho do /home/rookie/Documents.",
@@ -255,6 +275,7 @@ class Program
     };
 
 
+    // Zobrazí hráči aktuální úkol.
     static void Mission()
     {
         Console.WriteLine("AKTUÁLNÍ MISE: ");
@@ -270,10 +291,12 @@ class Program
     }
     
 
+    // Kontroluje, zda hráč splnil podmínky právě aktivní mise.
     static void CheckMission()
         {
             bool completed = false;
 
+            // První mise je splněna, pokud je old_data.txt v adresáři Documents.
             // Mise 1
             if (currentMissionIndex == 0)
             {
@@ -287,6 +310,7 @@ class Program
                 }
             }
 
+            // Druhá mise je splněna, pokud existuje složka Backup v Documents.
             // Mise 2
             else if (currentMissionIndex == 1)
             {
@@ -296,6 +320,7 @@ class Program
                 }
             }
 
+            // Třetí mise je splněna, pokud je notes.txt přesunut do složky Backup.
             // Mise 3
             else if (currentMissionIndex == 2)
             {
@@ -309,6 +334,7 @@ class Program
                 }
             }
 
+            // Po splnění podmínky se posune index na další misi a hráč získá zkušenostní body.
             // Mise kompltní
             if (completed)
             {
@@ -330,6 +356,7 @@ class Program
 
             
 
+    // Vstupní bod programu. Zobrazuje úvodní obrazovku a spouští hlavní smyčku.
     static void Main()
     {
         Console.WriteLine("======================");
@@ -339,17 +366,25 @@ class Program
         Console.WriteLine("Víjet v NEXUS OS!");
         Console.WriteLine("Napiš 'help' pro zobrazení příkazů.");
         
+        // Proměnná určuje, zda má terminál pokračovat v přijímání příkazů.
         bool running = true;
+        // Hlavní cyklus umožňuje zadávat příkazy opakovaně, dokud uživatel nezvolí exit.
         while (running)
         {
             Username();
 
+            // Načte celý příkaz zadaný uživatelem.
             string input = Console.ReadLine();
+            // Rozdělí příkaz podle mezer. První část je název příkazu,
+            // další části představují jeho případné argumenty.
             string[] parts = input.Split(' ');
+            // Převede název příkazu na malá písmena, aby nezáleželo na velikosti písmen.
             string lowerCommand = parts[0].ToLower();
 
+            // Podle zadaného příkazu se vybere odpovídající část programu.
             switch (lowerCommand)
             {
+                // Vypíše přehled příkazů, které může uživatel použít.
                 case "help":
                     Console.WriteLine("Dostupné příkazy:");
                     Console.WriteLine("help - Zobrazí seznam dostupných příkazů.");
@@ -360,53 +395,70 @@ class Program
                     Console.WriteLine("cat <soubor> - Zobrazí obsah souboru.");
                     Console.WriteLine("mkdir <adresář> - Vytvoří nový adresář.");
                     Console.WriteLine("mv <soubor> <cílový_adresář> - Přesune soubor do cílového adresáře.");  
+                    Console.WriteLine("rm <soubor> - Odstraní soubor.");
+                    Console.WriteLine("profile - Zobrazí informace o hráčově profilu.");
+                    Console.WriteLine("mission - Zobrazí aktuální misi.");
                     break;
 
+                // Ukončí hlavní cyklus a tím i běh programu.
                 case "exit":
                     running = false;
                     break;
 
+                // Vypíše úplnou cestu k aktuálnímu adresáři.
                 case "pwd":
                     Console.WriteLine($"Aktuální pracovní adresář: {currentDirectory}");
                     break;
                 
+                // Zavolá metodu pro změnu aktuálního adresáře.
                 case "cd":
                     ChangeDirectory(parts);
                     break;
 
+                // Zobrazí obsah aktuálního adresáře.
                 case "ls":
                     Directories();
                     break;
 
+                // Zobrazí obsah zadaného souboru.
                 case "cat":
                     ReadFile(parts);
                     break;
 
+                // Vytvoří novou složku.
                 case "mkdir":
                     CreateDirectory(parts);
                     break;
                 
+                // Přesune zadaný soubor do cílové složky.
                 case "mv":
                     MoveFile(parts);
                     break;
+                // Odstraní zadaný soubor.
                 case "rm":
                     DeleteFile(parts);
                     break;
 
+                // Vypíše informace o hráčově profilu.
                 case "profile":
+                    Console.ForegroundColor = ConsoleColor.Magenta;
                     Console.WriteLine($"Jméno hráče: {playerName}");
                     Console.WriteLine($"Úroveň hráče: {playerLevel}");
                     Console.WriteLine($"XP hráče: {playerXP}");
+                    Console.ResetColor();
                     break;
 
+                // Testovací příkaz, který přidá 10 XP.
                 case "testxp":
                     AddXP(10);
                     break;
 
+                // Zobrazí aktuální misi.
                 case "mission":
                     Mission();
                     break;
 
+                // Pokud příkaz neodpovídá žádné možnosti, vypíše chybovou zprávu.
                 default:
                     Console.WriteLine($"Neznámý příkaz: {input}");
                     break;
