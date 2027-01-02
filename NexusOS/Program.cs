@@ -211,15 +211,28 @@ class Program
     {
         playerXP = playerXP + amount;
 
-        Console.WriteLine("Získal jsi " + amount + " XP.");
-        Console.WriteLine("Celkem XP: " + playerXP);
+        Console.WriteLine("Získal jsi: ");
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.Write(amount);
+        Console.ResetColor();
+        Console.WriteLine(" XP!");
+
+
+        Console.WriteLine("Celkem: ");
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.Write(playerXP);
+        Console.ResetColor();
+        Console.WriteLine(" XP.");
+        Console.WriteLine();
 
         if (playerXP >= 100)
         {
             playerLevel++;
             playerXP = playerXP - 100;
 
+            Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine("Gratulujeme! Dosáhl jsi nové úrovně: " + playerLevel);
+            Console.ResetColor();
         }
     }
 
@@ -301,16 +314,16 @@ class Program
             {
                 Console.WriteLine();
                 Console.ForegroundColor = ConsoleColor.Green;
-
                 Console.WriteLine("Mise dokončena!");
-
                 Console.ResetColor();
 
                 currentMissionIndex++;
 
                 AddXP(100);
 
+                Console.ForegroundColor = ConsoleColor.Blue;
                 Console.WriteLine("Na další misi se můžeš podívat příkazem 'mission'.");
+                Console.ResetColor();
                 Console.WriteLine();
             }
         }
