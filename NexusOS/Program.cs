@@ -177,6 +177,7 @@ class Program
                 {
                     file.Path = destination;
                     Console.WriteLine("Soubor přesunut.");
+                    CheckMission();
                     return;
                 }
             }
@@ -211,15 +212,26 @@ class Program
 
         Console.WriteLine("Získal jsi " + amount + " XP.");
         Console.WriteLine("Celkem XP: " + playerXP);
+
+        if (playerXP >= 100)
+        {
+            playerLevel++;
+            playerXP = playerXP - 100;
+
+            Console.WriteLine("Gratulujeme! Dosáhl jsi nové úrovně: " + playerLevel);
+        }
     }
+
 
 
     static string playerName = "Rookie";
     static int playerLevel = 1;
     static int playerXP = 0;
 
-    static string currentMission = "Naji soubor 'old_data.txt'.";
+    static string currentMission = "Najdi soubor 'old_data.txt' a přesuň ho do /home/rookie/Documents.";
     static bool missionCompleted = false;
+
+
 
     static void Mission()
     {
@@ -232,6 +244,22 @@ class Program
         else
         {
             Console.WriteLine(currentMission);
+        }
+    }
+    
+    static void CheckMission()
+    {
+        foreach (VirtualFile file in files)
+        {
+            if (file.Name == "old_data.txt" && file.Path == "/home/rookie/Documents")
+            {
+                missionCompleted = true;
+
+                Console.WriteLine("Mise Dokončena!");
+                AddXP(100);
+
+                return;
+            }
         }
     }
             
