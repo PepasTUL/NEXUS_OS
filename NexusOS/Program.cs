@@ -217,6 +217,23 @@ class Program
     static string playerName = "Rookie";
     static int playerLevel = 1;
     static int playerXP = 0;
+
+    static string currentMission = "Naji soubor 'old_data.txt'.";
+    static bool missionCompleted = false;
+
+    static void Mission()
+    {
+        Console.WriteLine("AKTUÁLNÍ MISE: ");
+
+        if (missionCompleted)
+        {
+            Console.WriteLine("Mise dokončena!");
+        }
+        else
+        {
+            Console.WriteLine(currentMission);
+        }
+    }
             
 
     static void Main()
@@ -285,6 +302,10 @@ class Program
 
                 case "testxp":
                     AddXP(10);
+                    break;
+
+                case "mission":
+                    Mission();
                     break;
 
                 default:
