@@ -30,7 +30,9 @@ class Program
     // Vypíše podsložky a soubory nacházející se v aktuálním adresáři.
     static void Directories()
     {
+        Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine("Adresáře:");
+        Console.ResetColor();
 
         foreach (string folder in folders)
         {
@@ -40,17 +42,23 @@ class Program
 
                 if (!name.Contains("/"))
                 {
+                    Console.ForegroundColor = ConsoleColor.Green;
                     Console.WriteLine(name);
+                    Console.ResetColor();
                 }
             }
         }
+        Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine("Soubory:");
+        Console.ResetColor();
 
         foreach (VirtualFile file in files)
         {
             if (file.Path == currentDirectory)
             {
+                Console.ForegroundColor = ConsoleColor.Green;
                 Console.WriteLine(file.Name);
+                Console.ResetColor();
             }
         }  
     }
@@ -261,8 +269,9 @@ class Program
     static int playerLevel = 1;
     static int playerXP = 0;
 
-    static string currentMission = "Najdi soubor 'old_data.txt' a přesuň ho do /home/rookie/Documents.";
+    // Uchovává informaci, zda hráč dokončil všechny mise.
     static bool missionCompleted = false;
+    // Určuje pořadí aktuální mise v poli missions.
     static int currentMissionIndex = 0;
 
     
@@ -275,18 +284,20 @@ class Program
     };
 
 
-    // Zobrazí hráči aktuální úkol.
+    // Zobrazí hráči aktuální misi podle jejího pořadí v poli.
     static void Mission()
     {
         Console.WriteLine("AKTUÁLNÍ MISE: ");
-
+        // Pokud jsou všechny mise dokončené, zobrazí závěrečnou zprávu.
         if (missionCompleted)
         {
-            Console.WriteLine("Mise dokončena!");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Všechny mise byly dokončeny! Gratulujeme!");
+            Console.ResetColor();
         }
         else
         {
-            Console.WriteLine(currentMission);
+            Console.WriteLine(missions[currentMissionIndex]);
         }
     }
     
@@ -294,6 +305,11 @@ class Program
     // Kontroluje, zda hráč splnil podmínky právě aktivní mise.
     static void CheckMission()
         {
+            if (missionCompleted)
+            {
+                return;
+            }
+            
             bool completed = false;
 
             // První mise je splněna, pokud je old_data.txt v adresáři Documents.
@@ -343,7 +359,14 @@ class Program
                 Console.WriteLine("Mise dokončena!");
                 Console.ResetColor();
 
+                // Posune program na další misi.
                 currentMissionIndex++;
+
+                // Pokud už neexistuje další mise, označíme všechny mise jako dokončené.
+                if (currentMissionIndex >= missions.Length)
+                {
+                    missionCompleted = true;
+                }
 
                 AddXP(100);
 
